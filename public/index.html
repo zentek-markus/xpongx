@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>xpong</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d14; color: #dfe3f0;
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #hud { position: fixed; top: 12px; left: 12px; width: 190px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(18, 21, 32, .78); border: 1px solid #262b3d; backdrop-filter: blur(4px); }
+  #hud h1 { margin: 0; font-size: 15px; letter-spacing: .12em; }
+  #meta { color: #8089a5; font-size: 12px; margin-bottom: 8px; }
+  #row { display: flex; gap: 6px; margin-bottom: 8px; }
+  #name { flex: 1; min-width: 0; padding: 4px 6px; border-radius: 6px; border: 1px solid #333a52;
+    background: #10131d; color: inherit; font: inherit; }
+  #mute { padding: 4px 8px; border-radius: 6px; border: 1px solid #333a52; background: #10131d;
+    color: inherit; font: inherit; cursor: pointer; }
+  #scores { list-style: none; margin: 0; padding: 0; }
+  #scores li { display: flex; align-items: center; gap: 7px; padding: 1px 0; }
+  #scores i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  #scores span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #scores b { font-variant-numeric: tabular-nums; }
+  #scores .me span { font-weight: 700; }
+  #legend { margin-top: 8px; padding-top: 6px; border-top: 1px solid #262b3d; color: #8089a5; font-size: 11px; }
+  #banner { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: 90vw;
+    padding: 8px 14px; border-radius: 10px; background: rgba(18, 21, 32, .85); border: 1px solid #262b3d;
+    text-align: center; overflow-wrap: anywhere; }
+  #banner:empty { display: none; }
+  @media (max-width: 600px) { #hud { width: 150px; font-size: 12px; } }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <h1>XPONG</h1>
+  <div id="meta">connecting…</div>
+  <div id="row">
+    <input id="name" maxlength="16" placeholder="Your name" autocomplete="off">
+    <button id="mute" title="Toggle sound">🔊</button>
+  </div>
+  <ul id="scores"></ul>
+  <div id="legend">Hit power-ups with the ball:<br>
+    <b style="color:#e8ecff">⁝</b> split · <b style="color:#80ed99">↔</b> big paddle · <b style="color:#ff9e00">▦</b> wall</div>
+</div>
+<div id="banner"></div>
+<script src="/client.js"></script>
+</body>
+</html>

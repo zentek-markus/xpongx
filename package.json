@@ -1,0 +1,13 @@
+{
+  "name": "xpong",
+  "version": "1.0.0",
+  "description": "Multiplayer polygon pong: the arena grows a side for every player (2-12).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
